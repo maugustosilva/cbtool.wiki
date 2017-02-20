@@ -71,6 +71,7 @@ WQ6. [Can I "scale-out" (i.e., increase the number of VMs) an already deployed _
 
 WQ7. [Can I attach data volumes to individual VM instances while deploying _Virtual Applications_?](https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-wq7)
 
+WQ8. [Can I deploy a VM to act as load balancer between two application tiers in a given _Virtual Application_ instance?](https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-wq8)
 
 ## Cloud-Specific
 
@@ -642,6 +643,18 @@ SEED_CLOUD_VV = 10
 
 This will instruct CB to create (and attach) a 10 GB Virtual Volume for each VM with the role the role "seed" or "ycsb" while deploying a new "cassandra_ycsb" VApp.
 
+***
+
+**WQ8**: <a name="wq8"/> Can I deploy a VM to act as load balancer between two application tiers in a given _Virtual Application_ instance?
+
+WA8: Yes, but only for _Virtual Application_ types where the inclusion of a "Load Balancer" instance is applicable. First, check if the parameter ```load_balancer_supported``` is ```True``` for the considered _VApp_ type, through the use of the command ```typeshow```. 
+For instance ```typeshow open_daytrader``` will show that this _VApp_ type does support a load balancer instance. In this is the case, just add a section to you [private configuration file] (https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-sq2):
+
+```
+[AI_TEMPLATES : OPEN_DAYTRADER]
+LOAD_BALANCER = $True
+```
+
 [Top](https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wq)
 
 ***
@@ -698,7 +711,7 @@ With these commands in place, CBTOOL will basically issue a provisioning request
 
 **CSOSKQ3**: <a name="csoskq3"/> When using CBTOOL with the OpenStack Cloud Adapter, can I instruct it to create each new VM or _Virtual Application_ on its own tenant/network/subnet/router?
 
-CSOSKA3: CBTOOL has the ability to execute generic scripts at specific points during the VM attachment (e.g., before the provision request is issued to the cloud, after the VM is reported as "started" by the cloud). A [small example script](https://github.ibm.com/marcios/cloudbench/blob/experimental/scenarios/scripts/osk_multitenant.sh) which creates a new keystone tenant, a new pubkey pair, a new security group and a neutron network, subnet and router was made available to under the "scenarios/util" directory. 
+CSOSKA3: CBTOOL has the ability to execute generic scripts at specific points during the VM attachment (e.g., before the provision request is issued to the cloud, after the VM is reported as "started" by the cloud). A [small example script](https://github.ibm.com/marcios/cloudbench/blob/master/scenarios/scripts/osk_multitenant.sh) which creates a new keystone tenant, a new pubkey pair, a new security group and a neutron network, subnet and router was made available to under the "scenarios/util" directory. 
 
 To use it with VMs (i.e., each VM on its own tenant/network/subnet/router) issue the command ```cldalter vm_defaults execute_script_name=/home/cbuser/cbtool/scenarios/scripts/osk_multitenant.sh``` on the CLI. After this each new VM that is attached with a command like ```vmattach tinyvm auto empty default execute_provision_originated``` will execute the aforementioned script. In case of the API, just add the parameter "pause_step" to the call (e.g., *cbapi.vmattach(cloud_name, role, pause_step = "execute_provision_originated")*).
 
