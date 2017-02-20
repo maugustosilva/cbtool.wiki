@@ -1,6 +1,6 @@
 ## Generic info
 
-* The CBTOOL Orchestrator Node (ON) will require access to the every newly created instance (just once). If you are running the ON inside the cloud, it should not be a problem. If you are running you CBTOOL Orchestretor Node outside of the cloud, please follow [these instructions](https://github.com/maugustosilva/cbtool/wiki/FAQ#sq6)
+* The CBTOOL Orchestrator Node (ON) will require access to the every newly created instance (just once). If you are running the ON inside the cloud, it should not be a problem. If you are running you CBTOOL Orchestretor Node outside of the cloud, please follow [these instructions](https://github.ibm.com/marcios/cloudbench/wiki/FAQ#sq6)
 
 * For each cloud, you will need basically three pieces of information :
 
@@ -14,24 +14,24 @@
 
 ## Cloud-specific info:
 
-1. [Amazon EC2](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#ec2)
-2. [OpenStack](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#osk)
-3. [Google Compute Engine](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#gce)
-4. [DigitalOcean](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#do)
-5. [Docker/Swarm (Parallel Docker Manager)](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#pdm)
-6. [LXD/LXC (Parallel Container Manager)](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#pcm)
-7. [Kubernetes](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#kub)
-8. [Libvirt (Parallel Libvirt Manager)](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#plm)
-9. [VMWare vCloud](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#vcd)
-10. [CloudStack](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#csk)
-11. [SoftLayer](https://github.com/maugustosilva/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#slr)
+1. [Amazon EC2](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#ec2)
+2. [OpenStack](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#osk)
+3. [Google Compute Engine](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#gce)
+4. [DigitalOcean](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#do)
+5. [Docker/Swarm (Parallel Docker Manager)](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#pdm)
+6. [LXD/LXC (Parallel Container Manager)](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#pcm)
+7. [Kubernetes](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#kub)
+8. [Libvirt (Parallel Libvirt Manager)](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#plm)
+9. [VMWare vCloud](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#vcd)
+10. [CloudStack](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#csk)
+11. [SoftLayer](https://github.ibm.com/marcios/cloudbench/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#slr)
 
 ***
 
 ### <a name="ec2"/>Amazon EC2
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the EC2 API and to the instantiated VMs (once created), through either their private or public IP addresses.
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-sq2) :
 
    a) AWS access key (EC2_ACCESS)
 
@@ -47,17 +47,17 @@
 
    I) Create a new key pair on EC2 (e.g., cbkey) and download the private key file to ~/cbtool/credentials/ (don't forget to chmod 600) (EC2_KEY_NAME)
 
-   II) Just repeat the key name from item I). [It is complicated :-)](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) (EC2_SSH_KEY_NAME), [but it can be a lot more than really complicated :-)](https://github.com/maugustosilva/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh) (it depends mostly on your cloud's capabilities and configurations).
+   II) Just repeat the key name from item I). [It is complicated :-)](https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-cq4) (EC2_SSH_KEY_NAME), [but it can be a lot more than really complicated :-)](https://github.ibm.com/marcios/cloudbench/wiki/DOC:-Virtual-Machines#wiki-ssh) (it depends mostly on your cloud's capabilities and configurations).
 
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
 
 ### <a name="osk"/>Openstack
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses.
 
-* Pieces of information needed for your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2):
+* Pieces of information needed for your [private configuration file] (https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-sq2):
 
    a) IP address for the nova API endpoint (OSK_ACCESS) **If the URL is reachable through a hostname that contains dashes (-), please replace those with the word \_dash_**. 
 
@@ -75,7 +75,7 @@
 
    f) The name of an already existing network, obtained with the command ```nova network-list``` (OSK_NETNAME).
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
 
@@ -87,7 +87,7 @@
 
 * Test the success of the configuration authentication by running a command such as gcloud compute machine-types list.
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-sq2) :
 
    a) The project name where instances will be effectively run, and the project name that houses the images. Both as a comma-separated string pair (this can be obtained with "gcloud info") (GCE_ACCESS)
       
@@ -95,7 +95,7 @@
 
    e) The name of user already existing on the VM images that CBTOOL will use to login on these (GCE_LOGIN)
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
 
@@ -103,7 +103,7 @@
 
 TBD
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
 
@@ -111,11 +111,13 @@ TBD
 
 * The CBTOOL Orchestrator Node (ON) is requires network access to all Docker daemons running on each Host.
 
-* CBTOOL will attempt to SSH into the running Docker instances. This will require an image that has a running SSH daemon ready, such as https://hub.docker.com/r/phusion/baseimage/.
+* Each Docker daemon should be listening on a TCP port, which allows a remote client (CBTOOL) to establish communication and issue commands to it. This is not the default configuration for a newly installed Docker engine (by default, it only listens on ```/var/run/docker.sock```, and thus a change in the start configuration option will most likely be required. Basically, you need to make use of the option ```-H```. For instance, if your Docker daemon is managed by SystemD (Ubuntu/Centos/Fedora), you will have to change the file ```/lib/system/system/docker.service``` and make sure that ```ExecStart``` parameter contains a string like ```-H tcp://0.0.0.0:2375```. 
+
+* CBTOOL will attempt to SSH into the running Docker instances. This will require an image that has a running SSH daemon ready. Examples can be found on https://hub.docker.com/r/ibmcb/cbtoolbt-ubuntu/ and https://hub.docker.com/r/ibmcb/cbtoolbt-phusion/.
 
 * If multiple Docker hosts are used, make sure that the containers can communicate through the (Docker) overlay network (https://docs.docker.com/engine/userguide/networking/get-started-overlay/).
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-sq2) :
 
    a) Comma-separated connection URLs in the format tcp://\<IP\>:\<PORT\> (PDM_ACCESS)
 
@@ -125,7 +127,9 @@ TBD
 
    d) The name of user already existing on the Docker images that CBTOOL will use to login on these (PDM_LOGIN)
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+* **IMPORTANT**: By default, during the first execution, the CBTOOL "PDM" Cloud Adapter will try to pull pre-configured Docker images from https://hub.docker.com/r/ibmcb/
+
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
 
@@ -141,7 +145,7 @@ TBD
 
 * If multiple LXD hosts are used, make sure that the containers can communicate through the some type of overlay network (useful example: https://stgraber.org/2016/10/27/network-management-with-lxd-2-3/).
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-sq2) :
 
    a) Comma-separated connection URLs in the format https://<IP>:<PORT>) (PCM_ACCESS)
 
@@ -153,7 +157,7 @@ TBD
 
    d) The name of user already existing on the Docker images that CBTOOL will use to login on these (PCM_LOGIN)
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
 
@@ -161,9 +165,9 @@ TBD
 
 * The CBTOOL Orchestrator Node (ON) requires network access to all worker nodes on the Kubernetes cluster.
 
-* By default, the (Docker) images used by different Virtual Application types are pulled for the "ibmcb" repository on Docker Hub. This can be changed by altering the parameter ```IMAGE_PREFIX``` on the section ```[VM_DEFAULTS : KUB_CLOUDCONFIG]``` on your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2).
+* By default, the (Docker) images used by different Virtual Application types are pulled for the "ibmcb" repository on Docker Hub. This can be changed by altering the parameter ```IMAGE_PREFIX``` on the section ```[VM_DEFAULTS : KUB_CLOUDCONFIG]``` on your [private configuration file] (https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-sq2).
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-sq2) :
 
    a) Path to your kubeconfig file, on the Orchestrator Node (KUB_ACCESS)
 
@@ -175,7 +179,7 @@ TBD
 
    d) The name of user already existing on the Docker images that CBTOOL will use to login on these (KUB_LOGIN). By the default, the images from the "ibmcb" account on Docker Hub use "ubuntu" (KUB_LOGIN)
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
 
@@ -183,7 +187,7 @@ TBD
 
 TBD
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
 
@@ -191,7 +195,7 @@ TBD
 
 TBD
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
 
@@ -199,7 +203,7 @@ TBD
 
 TBD
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
 
@@ -207,7 +211,7 @@ TBD
 
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Softlayer API and to the instantiated VMs (once created), through their **backend** IP addresses.
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.ibm.com/marcios/cloudbench/wiki/FAQ#wiki-sq2) :
 
    a) Username and API key (SLR_CREDENTIALS)
       
@@ -215,6 +219,6 @@ TBD
 
    e) The name of user already existing on the VM images that CBTOOL will use to login on these (SLR_LOGIN)
 
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.ibm.com/marcios/cloudbench/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
