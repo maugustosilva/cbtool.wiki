@@ -404,7 +404,7 @@ SEED = size:m1.medium, imageid1:cb_speccloud_cassandra_2111, login:cbuser
 
 For instance, suppose that the VM with role "db2" has to be accessed using the user "db2user", while the other VM "roles" ("client_daytrader", "was") on the _Virtual Application_ "ibm_daytrader" can be accessed by the user "causer". By issuing the command ```typealter ibm_daytrader db2_login db2user```, CBTOOL will make sure that db2 VMs will always be contacted using this particular user.  
 
-3) Finally, the specific parameters can [dynamically overridden](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) during a _VApp_ deployment. For instance, the command ```aiattach ibm_daytrader default default none none none db2_login=db2user,was_login=appuser``` will override whatever is defined on the [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq3) or what was defined through the ```typealter``` command.
+3) Finally, the specific parameters can be [dynamically overridden](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) during a _VApp_ deployment. For instance, the command ```aiattach ibm_daytrader default default none none none db2_login=db2user,was_login=appuser``` will override whatever is defined on the [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq3) or what was defined through the ```typealter``` command.
 
 [Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#uq)
 
@@ -437,6 +437,8 @@ UPDATE_ATTEMPTS = NUMBER OF TIMES STATUS REQUESTS ARE MADE BEFORE DECLARING THAT
 ```
 
 Please note that a similar attribute pair exists for other configuration objects, such as _AI_DEFAULTS_ (e.g., how many time should an application start script attempted to be executed before declaring a _Virtual Application_ deployment as failed) and _AIDRS_DEFAULTS_ (e.g., what is the interval between checks if a given _Virtual Application_ already past its lifetime). The **default** value for all parameter pairs on each configuration object is taken for _MAIN_UPDATE_FREQUENCY_ and _MAIN_UPDATE_ATTEMPTS_, specified in the USER-DEFINED section of your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2).
+
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq3) and [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2), by issuing the CLI/API ```cldalter vm_defaults <parameter> <value>``` or by dynamically overriding the parameters during an ```vmattach``` or ```aiattach``` CLI/API call).
 
 [Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#uq)
 
@@ -614,7 +616,7 @@ WA1: No. CBTOOL assumes that the application binaries are already installed on t
 
 **WQ2**: <a name="wq2"/>I know that the _Virtual Application Submitters_ can continuously deploy _Virtual Applications_ with a certain arrival rate. What I want is to deploy a bunch of _Virtual Applications_ **at once** (i.e., "bulk arrival"). Can I do that with CBTOOL?
 
-WQ2: Yes. On the CLI, just type ```aiattach (vapp type) async=N``` (where N is the number of _Virtual Applications_)
+WQ2: Yes. On the CLI, just type ```aiattach <vapp type> async=N``` (where N is the number of _Virtual Applications_)
 
 [Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#wq)
 
@@ -683,7 +685,8 @@ SEED_CLOUD_VV = 10
 
 This will instruct CB to create (and attach) a 10 GB Virtual Volume for each VM with the role the role "seed" or "ycsb" while deploying a new "cassandra_ycsb" _VApp_.
 
-**IMPORTANT** : Please note that an alternative to alterations directly your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) file - altering the parameters dynamically during the CLI/API invocation - is [discussed here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4)
+
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq3) and [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
  
 [Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#cq)
 
@@ -699,7 +702,7 @@ For instance ```typeshow open_daytrader``` will show that this _VApp_ type does 
 LOAD_BALANCER = $True
 ```
 
-**IMPORTANT** : Please note that an alternative to alterations directly your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) file - altering the parameters dynamically during the CLI/API invocation - is [discussed here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4)
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq3) and [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
 
 [Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#wq)
 
@@ -780,6 +783,17 @@ BOOT_FROM_VOLUME = $True
 
 ```
 
+Similarly to what was discussed [here](), it is possible to have only specific _VM_ roles within an _Virtual Application_ to boot from a Virtual Volume:
+
+```
+[AI_TEMPLATES : CASSANDRA_YCSB]
+YCSB_CLOUD_VV = 10
+YCSB_BOOT_FROM_VOLUME = $False
+SEED_CLOUD_VV = 10
+SEED_BOOT_FROM_VOLUME = $True
+```
+
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq3) and [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
 [Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#csoskq)
 
 ***
