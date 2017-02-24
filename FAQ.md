@@ -91,6 +91,16 @@ CSOKQ5. [I am running CBTOOL against an OpenStack cloud that does not have Cinde
 
 CSOKQ6. [Do you support Keystone V3?](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-csoskq6)
 
+### Docker/Swarm (Parallel Docker Manager - PDM) <a name="cspdmq"/>
+
+CSPDMQ1. [My Docker/Swarm cluster is configured in such a way that each newly created Docker instance gets an IP address that is directly reachable by nodes outside the cluster. I have no need to make the instance reachable through a port (by default, port 22 on the instance) exposed on the host. How can I tell CBTOOL to stop exposing the ports?](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-csoskq1)
+
+CSPDMQ2. [How can I expose additional ports from the instance through the host?](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cspdmq2)
+
+CSPDMQ3. [How can I expose additional, custom devices from the host to each Docker instance (such as GPUs)?](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cspdmq3)
+
+CSPDMQ4. [I see that, by default, images are being pulled directly from the ```ibmcb``` account on Docker Hub, and they are all Ubuntu-based. How can I change this?](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cspdmq4)
+
 ### NoOp <a name="csnopq"/>
 
 CSNOPQ1. [Can I use CBTOOL to deploy and run _Virtual Applications_ on bare-metal nodes, or even pre-deployed, already running VMs?](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-csnopq1)
@@ -800,6 +810,7 @@ SEED_BOOT_FROM_VOLUME = $True
 ```
 
 **IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq3) and [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
+
 [Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#csoskq)
 
 ***
@@ -821,6 +832,33 @@ USE_NEUTRONCLIENT = $False
 CSOSKA6: Not at the moment. Working on it.
 
 [Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#csoskq)
+
+***
+
+### Docker/Swarm (Parallel Docker Manager - PDM)
+
+**CSPDMQ1**: <a name="cspdmq1"/> My Docker/Swarm cluster is configured in such a way that each newly created Docker instance gets an IP address that is directly reachable by nodes outside the cluster. I have no need to make the instance reachable through a port (by default, port 22 on the instance) exposed on the host. How can I tell CBTOOL to stop exposing the ports?
+
+CSPDMA1: By default, CBTOOL maps the port 22 on each instance to a port on the host, using the value of the parameter ```PORTS_BASE``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]``` (by default 10,000), to calculate the port number: ```VM_NUMBER + PORTS_BASE```. In case your CBTOOL Orchestrator node can directly access access each instance through an IP address that it is valid/reachable even outside the Docker/Swarm cluster (in addition to several CNI plugins, even a simple tool such as [pipework](https://github.com/jpetazzo/pipework) can accomplish it), you just need to add the following section to your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2):
+
+```
+[VM_DEFAULTS : PDM_CLOUDCONFIG]
+PORTS_BASE = $False
+```
+
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq3) and [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2), by issuing the CLI/API ```cldalter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` or ```vmattach```CLI/API call).
+
+**CSPDMQ2**: <a name="cspdmq2"/> How can I expose additional ports from the instance through the host?
+
+CSPDMA2: 
+
+**CSPDMQ3**: <a name="cspdmq3"/> How can I expose additional, custom devices from the host to each Docker instance (such as GPUs)?
+
+CSPDMA3: 
+
+**CSPDMQ4**: <a name="cspdmq4"/> I see that, by default, images are being pulled directly from the ```ibmcb``` account on Docker Hub, and they are all Ubuntu-based. How can I change this
+
+CSPDMA4: 
 
 ***
 
