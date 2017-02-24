@@ -848,17 +848,31 @@ PORTS_BASE = $False
 
 **IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq3) and [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2), by issuing the CLI/API ```cldalter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` or ```vmattach```CLI/API call).
 
+[Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#csoskq)
+
+***
+
 **CSPDMQ2**: <a name="cspdmq2"/> How can I expose additional ports from the instance through the host?
 
 CSPDMA2: 
+
+[Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#csoskq)
+
+***
 
 **CSPDMQ3**: <a name="cspdmq3"/> How can I expose additional, custom devices from the host to each Docker instance (such as GPUs)?
 
 CSPDMA3: 
 
+[Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#csoskq)
+
+***
+
 **CSPDMQ4**: <a name="cspdmq4"/> I see that, by default, images are being pulled directly from the ```ibmcb``` account on Docker Hub, and they are all Ubuntu-based. How can I change this
 
 CSPDMA4: 
+
+[Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#csoskq)
 
 ***
 
