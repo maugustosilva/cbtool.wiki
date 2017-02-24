@@ -169,7 +169,7 @@ CA3: While **any** [_Object_](https://github.com/maugustosilva/cbtool/wiki/DOC:-
   </tr>
   <tr>
     <td>[VM_DEFAULTS]</td>
-    <td>CLI or experiment trace file</td>
+    <td>CLI/API or experiment trace file</td>
     <td>cldalter vm_defaults run_generic_scripts=false</td>
     <td>Refers only to an specific experiment</td>
   </tr>
@@ -181,25 +181,25 @@ CA3: While **any** [_Object_](https://github.com/maugustosilva/cbtool/wiki/DOC:-
   </tr>
   <tr>
     <td>[AI_DEFAULTS]</td>
-    <td>CLI or experiment trace file</td>
+    <td>CLI/API or experiment trace file</td>
     <td>cldalter ai_defaults attach_parallelism=5</td>
     <td>Refers only to an specific experiment</td>
   </tr>
   <tr>
     <td>[AI_TEMPLATES]</td>
-    <td>CLI or experiment trace file</td>
+    <td>CLI/API or experiment trace file</td>
     <td>typealter daytrader db2_on_ramdisk=true</td>
     <td>Refers only to an specific experiment</td>
   </tr>
   <tr>
     <td>[AIDRS_DEFAULTS]</td>
-    <td>CLI or experiment trace file</td>
+    <td>CLI/API or experiment trace file</td>
     <td>cldalter aidrs_defaults daemon_parallelism=100</td>
     <td>Refers only to an specific experiment</td>
   </tr>
   <tr>
     <td>[AIDRS_TEMPLATES]</td>
-    <td>CLI or experiment trace file</td>
+    <td>CLI/API or experiment trace file</td>
     <td>patternalter simplenw iait=10</td>
     <td>Refers only to an specific experiment</td>
   </tr>
@@ -646,7 +646,10 @@ If a VM is deployed with the attribute "sla_provisioning_target" set, then CBTOO
 
 Example for SLA provisioning:
 
-The command ```aiattach nullworkload tinyvm_sla_provisioning_target=50``` (the API equivalent of this command is ```api.appattach(<CLOUDNAME>, "nullworkload", temp_attr_list="tinyvm_sla_provisioning_target=1")```) will cause CBTOOL to automatically check if the total provisioning time is smaller than 50, and then place the VM on a list of VMs with violated or obeyed SLA provisioning. 
+* CLI: ```aiattach open_daytrader default default none none none mysql_sla_provisioning_target=50,geronimo_sla_provisioning_target=50,client_daytrader_sla_provisioning=50``` (where the parameters ```default default none none none``` are kept as defaults).
+* API: ```apiconn.appattach(<CLOUDNAME>, "opendaytrader", temp_attr_list = "mysql_sla_provisioning_target=50,geronimo_sla_provisioning_target=50,client_daytrader_sla_provisioning=50")```
+
+These commands will instruct CBTOOL to automatically check if the total provisioning time for eall VMs on this _Virtual Application_ type is smaller than 50, and then place the VM on a list of VMs with violated or obeyed SLA provisioning. 
 
 **IMPORTANT** : Please note that method of setting SLA parameters dynamically is an alternative that avoids the need for changes directly your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2). This is presented in a more complete form [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4).
 
