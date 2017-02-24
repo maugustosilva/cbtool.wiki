@@ -225,7 +225,7 @@ In case of the _Virtual Applications_, it is possible to alter parameters applic
 For instance, to deploy of _VApp_ of the ```open_daytrader``` type, with a load balancer, and with a 10 GB volume only for the _VM_ with role ```mysql```, the CLI and API invocations are described as follows:
 
 * CLI: ```aiattach open_daytrader default default none none none load_balancer=true,mysql_cloud_vv=10,mysql_data_dir=/mysqldata``` (where the parameters ```default default none none none``` are kept as defaults).
-* API: ```apiconn.appattach(<CLOUDNAME>, "opendaytrader", temp_attr_list = "load_balancer=true,mysql_cloud_vv=10,mysql_data_dir=/mysqldata")```
+* API: ```apiconn.appattach(<CLOUDNAME>, "open_daytrader", temp_attr_list = "load_balancer=true,mysql_cloud_vv=10,mysql_data_dir=/mysqldata")```
 
 [Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#cq)
 
@@ -647,11 +647,9 @@ If a VM is deployed with the attribute "sla_provisioning_target" set, then CBTOO
 Example for SLA provisioning:
 
 * CLI: ```aiattach open_daytrader default default none none none mysql_sla_provisioning_target=50,geronimo_sla_provisioning_target=50,client_daytrader_sla_provisioning=50``` (where the parameters ```default default none none none``` are kept as defaults).
-* API: ```apiconn.appattach(<CLOUDNAME>, "opendaytrader", temp_attr_list = "mysql_sla_provisioning_target=50,geronimo_sla_provisioning_target=50,client_daytrader_sla_provisioning=50")```
+* API: ```apiconn.appattach(<CLOUDNAME>, "open_daytrader", temp_attr_list = "mysql_sla_provisioning_target=50,geronimo_sla_provisioning_target=50,client_daytrader_sla_provisioning=50")```
 
-These commands will instruct CBTOOL to automatically check if the total provisioning time for eall VMs on this _Virtual Application_ type is smaller than 50, and then place the VM on a list of VMs with violated or obeyed SLA provisioning. 
-
-**IMPORTANT** : Please note that method of setting SLA parameters dynamically is an alternative that avoids the need for changes directly your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2). This is presented in a more complete form [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4).
+These commands will instruct CBTOOL to automatically check if the total provisioning time for each VM role on this _Virtual Application_ type does not exceed 50 seconds, and then place each VM on a list of VMs with violated or fulfilled SLA provisioning. 
 
 These _VM_ lists automatically compiled (also known as "views" internally by CBTOOL) can be accessed by the command ```viewshow```.
 
@@ -659,9 +657,14 @@ A list of VMs who violated the provisioning SLA can be obtained with ```viewshow
 
 Example for SLA runtime:
 
-The command ```aiattach nullworkload sla_runtime_target_bandwidth=100-gt``` will cause CBTOOL to automatically check if the reported application bandwidth is smaller than 100 (that is controlled by "gt" or "greater than" and "lt"  or "less than"), and then place the VM on a list of VMs with violated or obeyed SLA runtime. 
+* CLI: ```aiattach iperf default default none none none sla_runtime_target_bandwidth=1000-gt``` (where the parameters ```default default none none none``` are kept as defaults).
+* API: ```apiconn.appattach(<CLOUDNAME>, "iperf", temp_attr_list = "sla_runtime_target_bandwidth=1000-gt")```
+
+This will instruct CBTOOL to automatically check if the reported application bandwidth is smaller than 1000 (that is controlled by "gt" or "greater than" and "lt"  or "less than"), and then place the VM on a list of VMs with violated or fulfilled the SLA runtime. 
 
 A list of VMs who violated the SLA can be obtained with ```viewshow vm sla_runtime violated```, while a list of VMs who fulfilled the SLA can be with ```viewshow vm sla_runtime ok```. The API equivalent of these commands is *api.viewshow("TESTSIMCLOUD", "VM", "SLA_RUNTIME", "OK")*.
+
+**IMPORTANT** : Please note that method of setting SLA parameters dynamically is an alternative that avoids the need for changes directly your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2). It is the recommended method for the setting of SLA, and is presented in a more complete form [here](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4).
 
 [Top](https://github.com/maugustosilva/cbtool/wiki/FAQ#wq)
 
