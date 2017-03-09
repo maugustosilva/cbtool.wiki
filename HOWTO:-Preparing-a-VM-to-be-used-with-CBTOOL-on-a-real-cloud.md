@@ -2,9 +2,9 @@
 
 1.1 At this point, you have: 
     
-  a) Already tested CBTOOL against a "Simulated Cloud", which creates simulated [instances (VMs), _Virtual Application_s (VApps) and a _Virtual Application Submitter_s (VAppS)](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq1)
+  a) Already tested CBTOOL against a "Simulated Cloud", which creates simulated [instances (VMs), _Virtual Application_s (VApps) and a _Virtual Application Submitter_s (VAppS)](https://github.com/maugustosilva/cbtool/wiki/FAQ-C#wiki-cq1)
     
-  b) Already modified your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) according to the [instructions](https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL)
+  b) Already modified your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2) according to the [instructions](https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL)
 
 1.2 You can new exit the CBTOOL cli, and re-execute it forcing a re-read of the configuration file ```cb --soft_reset``` (--hard_reset could also be used). An example, using CBTOOL's OpenStack (osk) adapter follows:
 

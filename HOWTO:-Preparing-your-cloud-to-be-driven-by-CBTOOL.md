@@ -1,6 +1,6 @@
 ## Generic info
 
-* The CBTOOL Orchestrator Node (ON) will require access to the every newly created instance (just once). If you are running the ON inside the cloud, it should not be a problem. If you are running you CBTOOL Orchestretor Node outside of the cloud, please follow [these instructions](https://github.com/maugustosilva/cbtool/wiki/FAQ#sq6)
+* The CBTOOL Orchestrator Node (ON) will require access to the every newly created instance (just once). If you are running the ON inside the cloud, it should not be a problem. If you are running you CBTOOL Orchestretor Node outside of the cloud, please follow [these instructions](https://github.com/maugustosilva/cbtool/wiki/FAQ-S#sq6)
 
 * For each cloud, you will need basically three pieces of information :
 
@@ -31,7 +31,7 @@
 ### <a name="ec2"/>Amazon EC2
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the EC2 API and to the instantiated VMs (once created), through either their private or public IP addresses.
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) AWS access key (EC2_ACCESS)
 
@@ -47,7 +47,7 @@
 
    I) Create a new key pair on EC2 (e.g., cbkey) and download the private key file to ~/cbtool/credentials/ (don't forget to chmod 600) (EC2_KEY_NAME)
 
-   II) Just repeat the key name from item I). [It is complicated :-)](https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-cq4) (EC2_SSH_KEY_NAME), [but it can be a lot more than really complicated :-)](https://github.com/maugustosilva/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh) (it depends mostly on your cloud's capabilities and configurations).
+   II) Just repeat the key name from item I). [It is complicated :-)](https://github.com/maugustosilva/cbtool/wiki/FAQ-C#wiki-cq4) (EC2_SSH_KEY_NAME), [but it can be a lot more than really complicated :-)](https://github.com/maugustosilva/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh) (it depends mostly on your cloud's capabilities and configurations).
 
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
@@ -57,7 +57,7 @@
 ### <a name="osk"/>Openstack
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses.
 
-* Pieces of information needed for your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2):
+* Pieces of information needed for your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2):
 
    a) IP address for the nova API endpoint (OSK_ACCESS) **If the URL is reachable through a hostname that contains dashes (-), please replace those with the word \_dash_**. 
 
@@ -87,7 +87,7 @@
 
 * Test the success of the configuration authentication by running a command such as gcloud compute machine-types list.
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) The project name where instances will be effectively run, and the project name that houses the images. Both as a comma-separated string pair (this can be obtained with "gcloud info") (GCE_ACCESS)
       
@@ -117,7 +117,7 @@ TBD
 
 * If multiple Docker hosts are used, make sure that the containers can communicate through the (Docker) overlay network (https://docs.docker.com/engine/userguide/networking/get-started-overlay/).
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) Comma-separated connection URLs in the format tcp://\<IP\>:\<PORT\> (PDM_ACCESS)
 
@@ -145,7 +145,7 @@ TBD
 
 * If multiple LXD hosts are used, make sure that the containers can communicate through the some type of overlay network (useful example: https://stgraber.org/2016/10/27/network-management-with-lxd-2-3/).
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) Comma-separated connection URLs in the format https://<IP>:<PORT>) (PCM_ACCESS)
 
@@ -165,9 +165,9 @@ TBD
 
 * The CBTOOL Orchestrator Node (ON) requires network access to all worker nodes on the Kubernetes cluster.
 
-* By default, the (Docker) images used by different Virtual Application types are pulled for the "ibmcb" repository on Docker Hub. This can be changed by altering the parameter ```IMAGE_PREFIX``` on the section ```[VM_DEFAULTS : KUB_CLOUDCONFIG]``` on your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2).
+* By default, the (Docker) images used by different Virtual Application types are pulled for the "ibmcb" repository on Docker Hub. This can be changed by altering the parameter ```IMAGE_PREFIX``` on the section ```[VM_DEFAULTS : KUB_CLOUDCONFIG]``` on your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2).
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) Path to your kubeconfig file, on the Orchestrator Node (KUB_ACCESS)
 
@@ -211,7 +211,7 @@ TBD
 
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Softlayer API and to the instantiated VMs (once created), through their **backend** IP addresses.
 
-* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) Username and API key (SLR_CREDENTIALS)
       

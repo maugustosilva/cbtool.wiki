@@ -33,7 +33,7 @@ The metrics collected by CBTOOL can be divided in three broad categories:
 
 For illustrative purposes, here follows an example using OpenStack.
 
-1. Make sure that you have the parameters ```DISCOVER_HOSTS = $True``` on the section [VMC_DEFAULTS : OSK_CLOUDCONFIG] on your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ#wiki-sq2).
+1. Make sure that you have the parameters ```DISCOVER_HOSTS = $True``` on the section [VMC_DEFAULTS : OSK_CLOUDCONFIG] on your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2).
 
 2. Make sure that you your private configuration file has also the following parameters:
 ```
