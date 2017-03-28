@@ -66,7 +66,7 @@ Restart the tool with "cb --soft_reset".
 To configure instances for the deployment of other workloads, just execute "vmattach check:cb_nullworkload:<USERNAME FOR LOGIN>:<WORKLOAD TYPE OF YOUR CHOICE>", followed "vmcapture youngest <IMAGE_NAME_DEFINED_ON_THE_WORKLOAD_ROLES>"
 ```
 
-* Wait a few minutes and the use the (previously discussed) command ```monlist VM``` to ensure that the (fake) application executed inside the single instance that composed a "nullworkloa" _Virtual Application_ is publishing metric samples:
+* Wait a few minutes and the use the (previously discussed) command ```monlist VM``` to ensure that the (fake) application executed inside the single instance that composed a "nullworkload" _Virtual Application_ is publishing metric samples:
 
 ```
 (TESTOPENSTACK WALKTHROUGH) monlist VM
@@ -88,10 +88,6 @@ vm_5                        |33                |EXP-02-11-2017-12-11-07-AM-UTC |
 
 * You should also be able to check the published performance samples directly on the [Web GUI](https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
 
-### Creating images for additional Virtual Application types
-
-* **IMPORTANT:** Before proceeding, you should now create images for all other _Virtual Application_ types. For instance, to create an image for the "iperf" VApp (```typeshow iperf``` for more information), use this new created image as a base, restart the [previously described procedure] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud#wiki-step23), skipping directly to step 2.3 (```vmattach check:cb_nullworkload:ubuntu:iperf```)
- 
-* When done, exit the CBTOOL cli, and re-execute it forcing a re-read of the configuration file cb --soft_reset (--hard_reset could also be used).
+#### NEXT STEP (OPTIONAL): Proceed to the section [Creating images for additional Virtual Application types] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Creating-images-for-additional-Virtual-Application-types)
 
 #### NEXT STEP: Proceed to the section [Run simple experiments] (https://github.com/maugustosilva/cbtool/wiki/HOWTO:-Run-simple-experiments)

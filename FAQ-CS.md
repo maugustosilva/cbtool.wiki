@@ -127,7 +127,18 @@ PORTS_BASE = $False
 
 **CSPDMQ2**: <a name="cspdmq2"/> How can I expose additional ports from the instance through the host?
 
-CSPDMA2: 
+CSPDMA2: By default, CBTOOL maps the port 22 on each instance to a port on the host, using the value of the parameter ```PORTS_BASE``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]``` (by default 10,000), to calculate the port number: ```VM_NUMBER + PORTS_BASE```. If, in addition to that, you wish to have other additional ports exposed through the host, you can do so by adding a series of comma-separated port numbers on following section to your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2):
+
+```
+[VM_DEFAULTS : PDM_CLOUDCONFIG]
+EXTRA_PORTS = 80,8080
+```
+
+These ports are mapped using the using the value of the parameter ```EXTRA_PORTS_BASE``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]``` (by default 60,000), to calculate the port number: ```VM_NUMBER + PORT_POSITION + EXTRA_PORTS_BASE```
+
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/maugustosilva/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/maugustosilva/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` or ```vmattach```CLI/API call).
+
+For instance, the CLI command ```aiattach open_daytrader default default none none none geronimo_extra_ports=8080``` will deploy the next AI with the port 8080 on the instance with the role "geronimo" exposed through the host's ```VM_NUMBER + 1 + 60000```
 
 [Back](https://github.com/maugustosilva/cbtool/wiki/FAQ#csoskq)
 
@@ -135,7 +146,14 @@ CSPDMA2:
 
 **CSPDMQ3**: <a name="cspdmq3"/> How can I expose additional, custom devices from the host to each Docker instance (such as GPUs)?
 
-CSPDMA3: 
+CSPDMA3: Additional devices can be exposed by adding the following section to your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2):
+
+```
+[VM_DEFAULTS : PDM_CLOUDCONFIG]
+EXTRA_DEVICE = /dev/nvidia0:/dev/nvidia0:rwm,/dev/nvidiactl:/dev/nvidiactl:rwm,/dev/nvidia-uvm:/dev/nvidia-uvm:rwm
+```
+
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/maugustosilva/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/maugustosilva/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` or ```vmattach```CLI/API call).
 
 [Back](https://github.com/maugustosilva/cbtool/wiki/FAQ#csoskq)
 
@@ -143,7 +161,12 @@ CSPDMA3:
 
 **CSPDMQ4**: <a name="cspdmq4"/> I see that, by default, images are being pulled directly from the ```ibmcb``` account on Docker Hub, and they are all Ubuntu-based. How can I change this
 
-CSPDMA4: 
+CSPDMA4: By changing the parameter ```IMAGE_PREFIX``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]```.  By default, this parameter is set to ```ibmcb/ubuntu_```, but this can be changed by adding the following section to your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2):
+
+```
+[VM_DEFAULTS : PDM_CLOUDCONFIG]
+IMAGE_PREFIX = myowndockerepo/centos_
+```
 
 [Back](https://github.com/maugustosilva/cbtool/wiki/FAQ#csoskq)
 

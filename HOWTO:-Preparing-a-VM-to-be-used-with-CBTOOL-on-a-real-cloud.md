@@ -14,7 +14,7 @@
 Disassociating default cloud: MYSIMCLOUD
 Cloud MYSIMCLOUD was successfully detached from this experiment.
 ()exit
-cbuser@klinux:~/cloudbench$ ~/cbtool/cb --hard_reset
+cbuser@klinux:~/cloudbench$ ~/cbtool/cb --soft_reset
 Cbtool version is "55c720f"
 Parsing "cloud definitions" file..... "/home/cbuser/cbtool/configs/cbuser_cloud_definitions.txt" opened and parsed successfully.
 
@@ -23,12 +23,9 @@ Checking "Log Store".....A Log Store of the kind "rsyslog" (private) on node 172
 Checking "Metric Store".....A Metric Store of the kind "MongoDB" (shared) on node 172.17.1.2, TCP port 27017, database id "metrics" seems to be running.
 Checking "File Store".....A File Store of the kind "rsync" (private) on node 172.17.1.2, TCP port 10000 seems to be running.
 
-Executing "hard" reset: (killing all running toolkit processes and flushing stores) before starting the experiment......
+Executing "soft" reset: (killing all running toolkit processes and flushing Object store) before starting the experiment......
     Killing all processes... done
     Flushing Object Store... done
-    Flushing Log Store... done
-    Flushing Metric Store... done
-
 
 Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['17394'] (http://172.17.1.2:7070).
 Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is ['17478', '17479'], listening on port 8080. Full url is "http://172.17.1.2:8080".
@@ -106,7 +103,7 @@ VM object 77D0F8A5-BF2E-5EB2-8527-6E3FFC91ADD8 (named "vm_3") sucessfully attach
  status: Sending a copy of the code tree to vm_3 (1C8009A0-52F1-5D5F-8812-6609085C7EB3), on IP address 172.17.1.8...
 VM object 1C8009A0-52F1-5D5F-8812-6609085C7EB3 (named "vm_3") sucessfully attached to this experiment. It is ssh-accessible at the IP address 172.17.1.8 (cb-cbuser-TESTOPENSTACK-vm4-check).
 
- A copy of the code was transferred to vm_3. On another terminal, execute "cd /home/cbuser/cbtool/lib/auxiliary//../..; ./cbssh vm_3" to login on the VM. Once there, execute "cd ~/cbtool; ./install -r workload --wks nullworkload" to automatically configure a new instance.
+ A copy of the code was transferred to vm_3. On another terminal, execute "cd /home/cbuser/cbtool/lib/auxiliary//../..; ./cbssh vm_3" to login on the VM. Once there, execute "cd ~/cbtool; ./pre_install.sh; ./install -r workload --wks nullworkload" to automatically configure a new instance.
 Once done, execute "vmcapture youngest cb_nullworkload" on the CLI
 ```
 
@@ -130,7 +127,9 @@ Welcome to Ubuntu 16.04 LTS (GNU/Linux 4.4.0-31-generic x86_64)
 
 
 *** System restart required ***
-ubuntu@cb-cbuser-testopenstack-vm3-check:~$ cd ~/cbtool/
+ubuntu@cb-cbuser-testopenstack-vm3-check:~$ cd ~/cbtool/; ./pre_install.sh
+Python 2.7.12
+Python 2.7.12
 ubuntu@cb-cbuser-testopenstack-vm3-check:~/cbtool$ ./install -r workload --wks nullworkload
 [2017-02-13 16:03:53,888] [INFO] install/main  - Installing dependencies for Cloud Rapid Experimentation Analysis and Toolkit (cbtool) on this node.........
 

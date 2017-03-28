@@ -2,7 +2,7 @@ The first time the tool is run, an experiment containing a simulated cloud, desi
 
 The tool reads all configuration parameters from a file name \<your username\>_cloud_definitions.txt (or cloud_definitions.txt, in case it does not find the former) located on the configs directory.
 
-IMPORTANT: If, and only if, your CBTOOL Orchestrator Node has more than one network interface, please open your cloud configuration file and change the attribute "MANAGER_IP = $IP_AUTO" to the actual IP address of the interface that has access to the network that is used to contact the VMs that will be created.
+IMPORTANT: If, and only if, your CBTOOL Orchestrator Node has more than one network interface, please open your [private configuration file] (https://github.com/maugustosilva/cbtool/wiki/FAQ-S#wiki-sq2) and change the attribute ```MANAGER_IP = $IP_AUTO```, under the section ```[USER-DEFINED]```, to the actual IP address of the interface that has access to the network that is used to contact the VMs that will be created.
 
 To run the tool's CLI, type ```cb```. The aforementioned file, will automatically "attach" the simulated cloud "MYSIMCLOUD", which means that the commands ```cldattach sim MYSIMCLOUD```, to initialize the cloud and ```vmcattach all```, to register 2 "cloud regions" (with 5 simulated hosts per region) is automatically executed.
 
@@ -11,7 +11,7 @@ Since the first execution includes might include the startup of both a Redis and
 Here is an example execution: 
 
 ```
-cbuser@klinux:~/cbtool$ ~/cbtool/cb --hard_reset
+cbuser@klinux:~/cbtool$ ~/cbtool/cb --soft_reset
 Cbtool version is "55c720f"
 Parsing "cloud definitions" file..... "/home/cbuser/cbtool/configs/cbuser_cloud_definitions.txt" opened and parsed successfully.
 
@@ -20,12 +20,9 @@ Checking "Log Store".....A Log Store of the kind "rsyslog" (private) on node 127
 Checking "Metric Store".....A Metric Store of the kind "MongoDB" (shared) on node 127.0.0.1, TCP port 27017, database id "metrics" seems to be running.
 Checking "File Store".....A File Store of the kind "rsync" (private) on node 127.0.0.1, TCP port 10000 seems to be running.
 
-Executing "hard" reset: (killing all running toolkit processes and flushing stores) before starting the experiment......
+Executing "soft" reset: (killing all running toolkit processes and flushing Object store) before starting the experiment......
     Killing all processes... done
     Flushing Object Store... done
-    Flushing Log Store... done
-    Flushing Metric Store... done
-
 
 Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['17394'] (http://127.0.0.1:7070).
 Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is ['17478', '17479'], listening on port 8080. Full url is "http://127.0.0.1:8080".
